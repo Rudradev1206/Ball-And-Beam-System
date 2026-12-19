@@ -6,17 +6,11 @@
 [![Status](https://img.shields.io/badge/Status-Completed-brightgreen.svg)]()
 
 ## Abstract
-The Ball and Beam system is a benchmark unstable, nonlinear electromechanical plant characterized by double-integrator open-loop dynamics. This project presents the mathematical modeling, open-loop stability assessment, cascade control tuning, and phase-lead compensator design of the system using **MATLAB and Simulink** to achieve stable, fast, and well-damped ball position tracking.
+The Ball and Beam apparatus is a classic non-linear, open-loop unstable double-integrator dynamical system. This project presents the mathematical modeling, stability analysis, and frequency-domain **Phase-Lead Compensator** design ($D(s) = 37.72\frac{s+0.788}{s+7.929}$) to stabilize ball position $r(t)$ along a $0.40\text{ m}$ beam track. By introducing a $+55^\circ$ phase margin boost at crossover frequency $\omega_c = 2.5\text{ rad/s}$, the controller satisfies physical servo saturation limits ($\pm 20^\circ$) and beam end-stops ($\pm 0.20\text{ m}$). The continuous compensator is discretized via Tustin's bilinear transform ($T_s = 0.01\text{ s}$) for embedded execution.
 
 ---
 
-## Key Highlights & Methodology
-* **Plant Modeling:** Derived and implemented the linearized Ball and Beam transfer function in Simulink (`ball_and_beam_plant.slx`).
-* **Stability Analysis:** Evaluated open-loop poles, root locus, and frequency-domain margins to quantify system instability (`ball_and_beam.m`).
-* **Controller Synthesis:** Applied cascade tuning (`cascade_tuning.m`) and designed a **phase-lead compensator** (`final_comp.m`) to add positive phase margin, suppress oscillations, and meet transient response specifications.
-* **Validation:** Consolidated end-to-end simulation and time-domain performance verification (`bb_final.m`) against step inputs.
-
-### Performance Summary
+## Performance Summary
 | Metric | Specification / Achieved Result |
 | :--- | :--- |
 | **Settling Time ($T_s$)** | `1.8 s` (for $r_{\text{ref}} = +0.10\text{ m}$ step input) |
@@ -29,36 +23,46 @@ The Ball and Beam system is a benchmark unstable, nonlinear electromechanical pl
 | **Parameter Sensitivity (+20% $K_p$)** | Faster settling (`1.4 s`), retains `55°` phase margin |
 | **Compensator (Continuous)** | $D(s) = 37.72\frac{s + 0.788}{s + 7.929}$ |
 | **Compensator (Discrete, $T_s = 0.01\text{ s}$)** | $D(z) = \frac{36.08z - 35.52}{z - 0.9238}$ (Tustin transform) |
+
+---
+
 ## Visual Results
 
 ### 1. Physical Plant & Hardware Architecture
 ![Kinematic Schematic](phyrep.png)
 ![Hardware Implementation Schematic](hardimp.png)
 
-### 2. Open-Loop Instability
+### 2. Design & Execution Flowchart
+![Control Workflow Flowchart](flowchart.png)
+
+### 3. Open-Loop Instability
 ![Open-Loop Plant Drift](openloopdrift.png)
 
-### 3. Closed-Loop Step Response
+### 4. Closed-Loop Step Response
 ![Closed-Loop Step Response](closedloopstepresponse.png)
 
-### 4. Robustness Analysis (ToF Noise & Disturbance Rejection)
+### 5. Robustness Analysis (ToF Noise & Disturbance Rejection)
 ![Robustness Analysis Scope](noiseanddisturbance.png)
-> *Complete scope outputs and project figures are available in `Project Record Figures & Scope Plots Collage.*` and full derivations are documented in `Ball and Beam Control System Mini Project Report.*`.*
 
 ---
 
 ## Repository Structure
 | File | Role |
 | :--- | :--- |
-| `ball_and_beam_plant.slx` | Simulink block diagram of the Ball and Beam plant |
-| `ball_and_beam.m` | Plant parameterization and open-loop stability analysis |
-| `cascade_tuning.m` | Cascade control loop tuning script |
+| `ball_and_beam_plant.slx` | Simulink model of the uncompensated Ball and Beam plant |
+| `lead_compensated_system.slx` | Simulink model of the phase-lead compensated closed-loop system |
+| `robustness_analysis.slx` | Simulink model for sensor noise and disturbance rejection testing |
+| `ball_and_beam.m` | Base plant modeling and open-loop stability analysis |
+| `stability_and_lead.m` | Stability margin analysis and phase-lead compensator synthesis |
+| `cascade_tuning.m` | Cascade control tuning script |
 | `final_comp.m` | Final phase-lead compensator design script |
-| `bb_final.m` | Consolidated simulation and response plotting script |
-| `closedloopstepresponse.png` | Closed-loop step response figure |
-| `flowchart.png` | Design and control methodology flowchart |
-| `Ball and Beam Control System Mini Project Report.*` | Technical report with derivations and results |
-| `Project Record Figures & Scope Plots Collage.*` | Compiled Simulink scope outputs |
+| `bb_final.m` | Consolidated simulation and plotting script |
+| `phyrep.png` | Physical plant kinematic schematic |
+| `hardimp.png` | Embedded hardware interface schematic |
+| `flowchart.png` | Design and discrete execution flowchart |
+| `openloopdrift.png` | Open-loop step response / instability drift plot |
+| `closedloopstepresponse.png` | Closed-loop step response plot |
+| `noiseanddisturbance.png` | Robustness analysis scope (ToF noise + tap disturbance) |
 | `LICENSE` | MIT Open-Source License |
 
 ---
