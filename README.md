@@ -30,16 +30,19 @@ The Ball and Beam system is a benchmark unstable, nonlinear electromechanical pl
 | **Compensator (Continuous)** | $D(s) = 37.72\frac{s + 0.788}{s + 7.929}$ |
 | **Compensator (Discrete, $T_s = 0.01\text{ s}$)** | $D(z) = \frac{36.08z - 35.52}{z - 0.9238}$ (Tustin transform) |
 ## Visual Results
-### 1. Physical Plant & Control Architecture
-![Kinematic Schematic](plant_schematic.png)
-![Control Block Diagram](block_diagram.png)
 
-### 2. Closed-Loop Step Response
+### 1. Physical Plant & Hardware Architecture
+![Kinematic Schematic](phyrep.png)
+![Hardware Implementation Schematic](hardimp.png)
+
+### 2. Open-Loop Instability
+![Open-Loop Plant Drift](openloopdrift.png)
+
+### 3. Closed-Loop Step Response
 ![Closed-Loop Step Response](closedloopstepresponse.png)
 
-### 3. Robustness Analysis (ToF Noise & Disturbance Rejection)
-![Robustness Analysis Scope](robustness_scope.png)
-
+### 4. Robustness Analysis (ToF Noise & Disturbance Rejection)
+![Robustness Analysis Scope](noiseanddisturbance.png)
 > *Complete scope outputs and project figures are available in `Project Record Figures & Scope Plots Collage.*` and full derivations are documented in `Ball and Beam Control System Mini Project Report.*`.*
 
 ---
