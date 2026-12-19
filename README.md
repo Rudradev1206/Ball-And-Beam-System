@@ -19,11 +19,10 @@ The Ball and Beam system is a benchmark unstable, nonlinear electromechanical pl
 ### Performance Summary
 | Metric | Specification / Result |
 | :--- | :--- |
-| **Settling Time ($T_s$)** | *(Replace with value from report)* |
-| **Maximum Overshoot ($M_p$)** | *(Replace with value from report)* |
-| **Steady-State Error ($e_{ss}$)** | *(Replace with value from report)* |
+| **Settling Time ($T_s$)** | `<your value> s` |
+| **Maximum Overshoot ($M_p$)** | `<your value> %` |
+| **Steady-State Error ($e_{ss}$)** | `<your value>` |
 | **Compensator Type** | Phase-Lead Compensator / Cascade Control |
-
 ---
 
 ## Visual Results
